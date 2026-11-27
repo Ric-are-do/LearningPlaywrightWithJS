@@ -1,11 +1,13 @@
 // @ts-check
 import {test, expect } from '@playwright/test';
 import {Page} from '@playwright/test';
+import {faker} from '@faker-js/faker';
 
-async function login(page: Page){
 
-  const userLoginEmail = 'rsmith@test.com';
-  const userLoginPassword = 'GoodStuff007';
+
+async function login(page: Page, userLoginEmail: string, userLoginPassword: string){
+
+  
   const userEmail_locator = page.getByRole('textbox', {name:'Email'});
   const userPassword_locator = page.getByRole('textbox', {name:'Password'});
   const submitButton_locator = page.getByRole('button', {name:'Submit'});
@@ -94,7 +96,7 @@ test.describe('Lydia practice tests', () => {
     const logoutButton_locator = page.getByText('Logout');
     const addNewContactButton_locator = page.getByText('Add a New Contact');
     await expect(page).toHaveURL(landingPageURL); 
-    await login(page);
+    await login(page, 'rsmith@test.com', 'GoodStuff007');
     await expect(page).toHaveURL(contactListURL);
     await expect(logoutButton_locator).toBeVisible(); //to get this, go inspect > accessability
     await expect(page.getByText('Contact List')).toBeVisible();
@@ -143,19 +145,18 @@ async function addNewContact(page: Page, firstName: string, lastName: string, da
 
   const addNewContactButton_locator = page.getByRole('button', {name: 'Add a New Contact'});
   const testAddNewContactURL = 'https://thinking-tester-contact-list.herokuapp.com/addContact'; 
-    await login(page);
+    await login(page, 'rsmith@test.com', 'GoodStuff007');
     await expect (page).toHaveURL('https://thinking-tester-contact-list.herokuapp.com/');
     await expect(page).toHaveTitle('Contact List App');
     await addNewContact(page, 'Christine', 'Smith', '1988-01-21', 'christines@test.com', '0820874464', '702 Bates Road', 'Moreletapark', 'Pretoria', 'Gautent', '0182', 'Wonderland');
     await addNewContact(page, 'Ronald', 'Smith', '1988-01-21', 'ronalds@test.com', '0820874464', '702 Bates Road', 'Moreletapark', 'Pretoria', 'Gautent', '0182', 'Wonderland');
-
+    await addNewContact(page, faker.person.firstName(), faker.person.lastName(), '1987-08-10', faker.internet.email(), '0820651303', faker.location.streetAddress(), faker.location.secondaryAddress(), faker.location.city(), faker.location.state(), faker.location.zipCode(), faker.location.country());
  });
 
  
 
 
-
-
+faker.string.numeric(10)
 
 
 

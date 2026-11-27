@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "A hands-on sandbox for learning Playwright with JavaScript",
   "private": true,
-  "type": "commonjs",
+  "type": "module",
   "scripts": {
     "test": "playwright test",
     "test:headed": "playwright test --headed",
@@ -21,6 +21,7 @@
   ],
   "license": "ISC",
   "devDependencies": {
+    "@faker-js/faker": "^10.6.0",
     "@playwright/test": "^1.63.0",
     "@types/node": "^22.20.2"
   }
