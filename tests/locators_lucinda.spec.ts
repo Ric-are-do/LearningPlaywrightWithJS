@@ -283,7 +283,7 @@ const submitLoginButton_locator = page.getByRole("button", { name: "Submit" });
 
   test("login test Pass and failure", async ({ page }) => {
 
-    await expect(page.getByRole ("heading", {name: "Contact List "})).toBeVisible();
+    await expect(page.getByRole ("heading", {name: "Contact List App"})).toBeVisible();
     await passloginandfailParameterized(page,"fakeemailforlogin@testmail.com","fakepassword", false);
     await passloginandfailParameterized(page,"builder111@gmail.com","bob123123");
 
