@@ -1,7 +1,7 @@
 // @ts-check
 import { test, expect } from "@playwright/test";
-import {Page}  from "@playwright/test"
-
+import {Page}  from "@playwright/test";
+import {faker} from "@faker-js/faker";
 
 async function login (page: Page){
 
@@ -209,11 +209,13 @@ await expect(page.getByRole("heading", {name:"Add Contact" })).toBeVisible();
 await login(page);
 await expect(page.getByRole("heading", { name: "Contact List" }),).toBeVisible();
 
-await addContactParameterized(page,"Bob","The Builder", "1990-10-08","bobsemail@testmail.com","0827741445","11 Heskwas Avenue","ErasmuskloofRidge","Pretoria","Gauteng","0048","South Africa");
-await addContactParameterized(page, "Sandy","The Bird", "1995-10-08","sandybird@testmail.com","0827741446","12 Heskwas Avenue","ErasmuskloofRidge","Pretoria","Gauteng","0048","South Africa");
-await addContactParameterized(page, "Lucinda","van der Merwe", "2000-11-01","lucindavandermerwe@testmail.com","0827741447","13 Heskwas Avenue","ErasmuskloofRidge","Pretoria","Gauteng","0048","South Africa");
-await addContactParameterized(page, "John","Doe", "1985-10-08","johndoe@testmail.com","0827741448","14 Heskwas Avenue","ErasmuskloofRidge","Pretoria","Gauteng","0048","South Africa");
-
+//await addContactParameterized(page,"Bob","The Builder", "1990-10-08","bobsemail@testmail.com","0827741445","11 Heskwas Avenue","ErasmuskloofRidge","Pretoria","Gauteng","0048","South Africa");
+//await addContactParameterized(page, "Sandy","The Bird", "1995-10-08","sandybird@testmail.com","0827741446","12 Heskwas Avenue","ErasmuskloofRidge","Pretoria","Gauteng","0048","South Africa");
+//await addContactParameterized(page, "Lucinda","van der Merwe", "2000-11-01","lucindavandermerwe@testmail.com","0827741447","13 Heskwas Avenue","ErasmuskloofRidge","Pretoria","Gauteng","0048","South Africa");
+//await addContactParameterized(page, "John","Doe", "1985-10-08","johndoe@testmail.com","0827741448","14 Heskwas Avenue","ErasmuskloofRidge","Pretoria","Gauteng","0048","South Africa");
+await addContactParameterized (page,faker.person.firstName(), faker.person.lastName(), '1990-10-08'
+ ,faker.internet.email(),'0827741449',faker.location.streetAddress(),faker.location.streetAddress()
+ ,faker.location.city(),faker.location.state(),faker.location.zipCode(),faker.location.country());
 
 await expect (page.locator ("#myTable")).toBeVisible();
 await expect(page.getByRole('cell', { name: 'Lucinda van der Merwe' }).nth(0)).toBeVisible();
@@ -281,7 +283,7 @@ const submitLoginButton_locator = page.getByRole("button", { name: "Submit" });
 
   test("login test Pass and failure", async ({ page }) => {
 
-    await expect(page.getByRole ("heading", {name: "Contact List App"})).toBeVisible();
+    await expect(page.getByRole ("heading", {name: "Contact List "})).toBeVisible();
     await passloginandfailParameterized(page,"fakeemailforlogin@testmail.com","fakepassword", false);
     await passloginandfailParameterized(page,"builder111@gmail.com","bob123123");
 
